@@ -1,7 +1,7 @@
 export const bundles = {
   single: { name:'The One', premium:0, pop:0 },
-  essential: { name:'The Signature Edit', price:70, usual:97, saving:27, percent:'27.8', premium:2, pop:1 },
-  stockup: { name:'The Ultimate Stack', price:99, usual:186, saving:87, percent:'46.8', premium:3, pop:3 }
+  essential: { name:'The Signature Edit', price:70, usual:97, saving:27, percent:'28', premium:2, pop:1 },
+  stockup: { name:'The Ultimate Stack', price:99, usual:186, saving:87, percent:'47', premium:3, pop:3 }
 };
 export const products = [
   { id:90, benefit:'Soothing & Calming', name:'No. 001', series:'premium', ml:375, notes:'Fig, Peony, Musk', image:'no001.webp' },
