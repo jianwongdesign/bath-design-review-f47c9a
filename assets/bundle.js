@@ -8,9 +8,9 @@ const fx=window.TBB_BUNDLE_CART.fx || {currency:'SGD',rate:1};
 const singlePrices=window.TBB_BUNDLE_CART.singlePrices || {};
 const singleRange=()=>{const prices=Object.values(singlePrices).filter(p=>p>0);return prices.length?`${offerMoney(Math.min(...prices))} – ${offerMoney(Math.max(...prices))}`:'Choose a bottle';};
 const unitCents=base=>Math.round((base*fx.rate+Number.EPSILON)*100);
-const formatCents=cents=>`${fx.currency} ${(cents/100).toFixed(2)}`;
+const formatCents=cents=>`${fx.currency} ${cents%100===0 ? String(cents/100) : (cents/100).toFixed(2)}`;
 const money=base=>formatCents(unitCents(base));
-const offerCents=cents=>formatCents(cents).replace(/\.00$/, '');
+const offerCents=formatCents;
 const offerMoney=base=>offerCents(unitCents(base));
 for(const key of ['essential','stockup']){
   $(key+'-option-price').textContent=offerMoney(bundles[key].price);
